@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaitra Hasini Portfolio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle, #1e3a8a, #020617);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+/* Typing */
+.typing {
+    color: #38bdf8;
+    font-weight: 500;
+}
+
+/* Section */
+.section {
+    padding: 80px 20px;
+}
+
+/* Glass cards */
+.glass {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+    transition: 0.4s;
+}
+
+.glass:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Skills */
+.badge {
+    margin: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* Fade animation */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Button animation */
+.btn-glow {
+    background: #38bdf8;
+    border: none;
+    transition: 0.3s;
+}
+.btn-glow:hover {
+    box-shadow: 0 0 20px #38bdf8;
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">Chaitra</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<div>
+<h1>Sodisetty Chaitra Hasini 👋</h1>
+<h4 class="typing"></h4>
+<a href="#contact" class="btn btn-glow mt-3">Contact Me</a>
+</div>
+</section>
+
+<!-- About -->
+<section id="about" class="section container hidden">
+<h2>About Me</h2>
+<p>
+Motivated Computer Science undergraduate with strong skills in programming, 
+problem-solving, and web development. Passionate about building scalable solutions.
+</p>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="section container hidden">
+<h2>Skills</h2>
+
+<span class="badge bg-primary">Java</span>
+<span class="badge bg-success">C</span>
+<span class="badge bg-warning text-dark">C++</span>
+<span class="badge bg-info text-dark">Python</span>
+<span class="badge bg-danger">SQL</span>
+<span class="badge bg-secondary">OOP</span>
+<span class="badge bg-dark">Problem Solving</span>
+<span class="badge bg-info text-dark">HTML</span>
+<span class="badge bg-primary">CSS</span>
+
+</section>
+
+<!-- Projects -->
+<section id="projects" class="section container hidden">
+<h2>Projects</h2>
+<div class="glass">
+<h4>Smart Traffic Control System</h4>
+<p>
+Designed traffic logic to optimize signal flow and reduce congestion using algorithms.
+</p>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section container hidden">
+<h2>Contact</h2>
+<p><b>Phone:</b> 7670888544</p>
+<p><b>Email:</b> chaitrahasinisodisetty@gmail.com</p>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>© 2026 Chaitra Hasini</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Typing animation
+const text = ["Aspiring Developer", "Problem Solver", "CSE Student"];
+let i = 0, j = 0;
+let currentText = "", isDeleting = false;
+
+function type() {
+    if (i < text.length) {
+        if (!isDeleting && j <= text[i].length) {
+            currentText = text[i].substring(0, j++);
+        } else if (isDeleting && j >= 0) {
+            currentText = text[i].substring(0, j--);
+        }
+
+        document.querySelector(".typing").textContent = currentText;
+
+        if (j === text[i].length) isDeleting = true;
+        if (j === 0) {
+            isDeleting = false;
+            i++;
+        }
+    } else {
+        i = 0;
+    }
+
+    setTimeout(type, isDeleting ? 50 : 100);
+}
+type();
+
+// Smooth scroll reveal (better performance)
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
